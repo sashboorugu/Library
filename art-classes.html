@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Classes for Kids - Sashwat's Art Studio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard', cursive;
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe4cc 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f97316, #fb923c);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+        }
+        .header h1 {
+            color: #fff;
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .header p {
+            color: #fff;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        .age-badge {
+            display: inline-block;
+            background: #fff;
+            color: #f97316;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .category-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .category-btn:hover {
+            transform: scale(1.05);
+        }
+        .category-btn.active {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .cat-all { background: #6b7280; color: #fff; }
+        .cat-animals { background: #22c55e; color: #fff; }
+        .cat-nature { background: #10b981; color: #fff; }
+        .cat-objects { background: #3b82f6; color: #fff; }
+        .cat-characters { background: #ec4899; color: #fff; }
+        .cat-seasons { background: #f59e0b; color: #fff; }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .class-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .class-card:hover {
+            transform: translateY(-5px);
+        }
+        .class-preview {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+        .class-content {
+            padding: 20px;
+        }
+        .class-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .class-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .difficulty {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .easy { background: #dcfce7; color: #166534; }
+        .medium { background: #fef9c3; color: #854d0e; }
+        .hard { background: #fee2e2; color: #991b1b; }
+        .duration {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        .class-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .start-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #f97316, #fb923c);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .start-btn:hover {
+            opacity: 0.9;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 100%;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #f97316, #fb923c);
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h2 {
+            font-size: 24px;
+        }
+        .close-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .modal-body {
+            padding: 25px;
+        }
+        .materials {
+            background: #fef3c7;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .materials h3 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+        .materials ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .materials li {
+            background: #fff;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+        .steps {
+            counter-reset: step;
+        }
+        .step {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed #e5e7eb;
+        }
+        .step:last-child {
+            border-bottom: none;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f97316, #fb923c);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .step-content h4 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .step-image {
+            margin-top: 10px;
+            font-size: 60px;
+            text-align: center;
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .tip-box {
+            background: #dbeafe;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+        .tip-box strong {
+            color: #1e40af;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .back-link a {
+            color: #f97316;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Sashwat's Art Studio</h1>
+        <p>Learn to draw step by step!</p>
+        <span class="age-badge">Ages 7-10</span>
+    </div>
+
+    <div class="categories">
+        <button class="category-btn cat-all active" onclick="filterClasses('all')">All Classes</button>
+        <button class="category-btn cat-animals" onclick="filterClasses('animals')">Animals</button>
+        <button class="category-btn cat-nature" onclick="filterClasses('nature')">Nature</button>
+        <button class="category-btn cat-objects" onclick="filterClasses('objects')">Objects</button>
+        <button class="category-btn cat-characters" onclick="filterClasses('characters')">Characters</button>
+        <button class="category-btn cat-seasons" onclick="filterClasses('seasons')">Seasons</button>
+    </div>
+
+    <div class="classes-grid" id="classesGrid">
+        <!-- Classes will be populated by JavaScript -->
+    </div>
+
+    <div class="back-link">
+        <a href="index.html">&larr; Back to Home</a>
+    </div>
+
+    <div class="modal" id="classModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Class Title</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Steps will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const artClasses = [
+            {
+                id: 1,
+                title: "Draw a Cute Cat",
+                category: "animals",
+                difficulty: "easy",
+                duration: "15 min",
+                emoji: "🐱",
+                description: "Learn to draw an adorable cat with simple shapes!",
+                materials: ["Paper", "Pencil", "Eraser", "Colored pencils"],
+                steps: [
+                    { title: "Draw the Head", instruction: "Start by drawing a circle in the middle of your paper. This will be the cat's head!", image: "⭕" },
+                    { title: "Add the Ears", instruction: "Draw two triangles on top of the circle for the ears. Make them pointy!", image: "📐", tip: "The ears should be about the same size" },
+                    { title: "Draw the Face", instruction: "Add two big oval eyes in the middle, a small triangle nose, and a 'W' shape for the mouth.", image: "👀" },
+                    { title: "Add Whiskers", instruction: "Draw three lines on each side of the face for whiskers.", image: "〰️" },
+                    { title: "Draw the Body", instruction: "Add an oval shape below the head for the body.", image: "🥚" },
+                    { title: "Add Details & Color", instruction: "Draw a tail, add stripes or spots, and color your cat!", image: "🐱", tip: "Cats can be orange, gray, black, white, or any color you like!" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Draw a Happy Dog",
+                category: "animals",
+                difficulty: "easy",
+                duration: "15 min",
+                emoji: "🐕",
+                description: "Create a friendly puppy using basic shapes!",
+                materials: ["Paper", "Pencil", "Eraser", "Crayons"],
+                steps: [
+                    { title: "Draw the Head", instruction: "Draw a big circle for the head.", image: "⭕" },
+                    { title: "Add Floppy Ears", instruction: "Draw two long ovals hanging down on each side of the head for floppy ears.", image: "👂" },
+                    { title: "Draw the Face", instruction: "Add two circles for eyes, a big oval nose, and a smiling mouth.", image: "😊" },
+                    { title: "Add the Body", instruction: "Draw a larger oval below the head for the body.", image: "🥚" },
+                    { title: "Draw Legs", instruction: "Add four rectangle legs at the bottom of the body.", image: "🦵" },
+                    { title: "Add the Tail", instruction: "Draw a curved tail on one side. Make it wagging!", image: "🐕", tip: "A happy dog has a tail that curves up!" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Draw a Butterfly",
+                category: "animals",
+                difficulty: "medium",
+                duration: "20 min",
+                emoji: "🦋",
+                description: "Learn to draw a beautiful butterfly with colorful wings!",
+                materials: ["Paper", "Pencil", "Eraser", "Markers or colored pencils"],
+                steps: [
+                    { title: "Draw the Body", instruction: "Draw a long thin oval in the middle of your paper for the body.", image: "│" },
+                    { title: "Add the Head", instruction: "Draw a small circle at the top of the body for the head.", image: "⚪" },
+                    { title: "Draw Upper Wings", instruction: "Draw two large curved shapes on each side of the top part of the body.", image: "🪽" },
+                    { title: "Draw Lower Wings", instruction: "Add two smaller curved shapes below the upper wings.", image: "🪽", tip: "Lower wings are usually smaller than upper wings" },
+                    { title: "Add Antennae", instruction: "Draw two curved lines coming from the head with small circles at the ends.", image: "📡" },
+                    { title: "Decorate the Wings", instruction: "Add circles, lines, and patterns to the wings. Then color them bright!", image: "🦋", tip: "Butterfly wings are symmetrical - make both sides match!" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Draw a Sunflower",
+                category: "nature",
+                difficulty: "easy",
+                duration: "15 min",
+                emoji: "🌻",
+                description: "Create a bright and cheerful sunflower!",
+                materials: ["Paper", "Pencil", "Eraser", "Yellow and green colors"],
+                steps: [
+                    { title: "Draw the Center", instruction: "Draw a big circle in the upper part of your paper. This is the flower center.", image: "🟤" },
+                    { title: "Add Petals", instruction: "Draw long oval shapes all around the circle for petals. Make lots of them!", image: "🌼", tip: "Petals can overlap - that looks more natural!" },
+                    { title: "Draw the Stem", instruction: "Draw two lines going down from the flower for the stem.", image: "│" },
+                    { title: "Add Leaves", instruction: "Draw two big leaf shapes on the stem, one on each side.", image: "🍃" },
+                    { title: "Add Details", instruction: "Draw crisscross lines in the center to show the seeds. Add veins on the leaves.", image: "✨" },
+                    { title: "Color It!", instruction: "Color the center brown, petals yellow, and stem and leaves green!", image: "🌻" }
+                ]
+            },
+            {
+                id: 5,
+                title: "Draw a Rainbow",
+                category: "nature",
+                difficulty: "easy",
+                duration: "10 min",
+                emoji: "🌈",
+                description: "Learn to draw a colorful rainbow with clouds!",
+                materials: ["Paper", "Pencil", "Eraser", "Crayons or markers"],
+                steps: [
+                    { title: "Draw the Arc", instruction: "Draw a big curved line (like a smile) across your paper.", image: "⌒" },
+                    { title: "Add More Arcs", instruction: "Draw 6 more curved lines below the first one, each one inside the other.", image: "🌈", tip: "Keep the space between each line the same" },
+                    { title: "Add Clouds", instruction: "Draw fluffy clouds at each end of the rainbow using bumpy circles.", image: "☁️" },
+                    { title: "Color the Rainbow", instruction: "Color each stripe: Red, Orange, Yellow, Green, Blue, Indigo, Violet!", image: "🎨", tip: "Remember: ROY G BIV helps you remember the colors!" },
+                    { title: "Finish the Clouds", instruction: "Color the clouds white or light blue. Add a sun if you want!", image: "🌈" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Draw a Tree",
+                category: "nature",
+                difficulty: "easy",
+                duration: "15 min",
+                emoji: "🌳",
+                description: "Learn to draw a big leafy tree!",
+                materials: ["Paper", "Pencil", "Eraser", "Green and brown colors"],
+                steps: [
+                    { title: "Draw the Trunk", instruction: "Draw two lines going up from the bottom of your paper, slightly wider at the bottom.", image: "🪵" },
+                    { title: "Add the Leaves", instruction: "Draw a big fluffy cloud shape on top of the trunk for the leaves.", image: "☁️", tip: "Make it bumpy and round, not smooth!" },
+                    { title: "Add Branches", instruction: "Draw a few lines poking out from the trunk into the leaf area.", image: "🌿" },
+                    { title: "Add Roots", instruction: "Draw small curved lines at the bottom of the trunk for roots.", image: "〰️" },
+                    { title: "Add Details", instruction: "Draw lines on the trunk for bark texture. Add small leaves or apples!", image: "🍎" },
+                    { title: "Color It!", instruction: "Color the trunk brown and the leaves green. You can add fruits too!", image: "🌳" }
+                ]
+            },
+            {
+                id: 7,
+                title: "Draw a House",
+                category: "objects",
+                difficulty: "easy",
+                duration: "15 min",
+                emoji: "🏠",
+                description: "Build a cute house step by step!",
+                materials: ["Paper", "Pencil", "Eraser", "Ruler", "Colored pencils"],
+                steps: [
+                    { title: "Draw a Square", instruction: "Draw a big square in the middle of your paper. This is the main part of the house.", image: "⬜", tip: "Use a ruler for straight lines!" },
+                    { title: "Add the Roof", instruction: "Draw a triangle on top of the square for the roof.", image: "🔺" },
+                    { title: "Add a Door", instruction: "Draw a rectangle at the bottom center of the square for the door. Add a small circle for the doorknob.", image: "🚪" },
+                    { title: "Add Windows", instruction: "Draw two squares on each side of the door for windows. Add a cross inside each window.", image: "🪟" },
+                    { title: "Add a Chimney", instruction: "Draw a small rectangle on the roof for a chimney.", image: "🏠" },
+                    { title: "Color & Decorate", instruction: "Color your house! Add flowers, a path, or a sun in the sky!", image: "🏡", tip: "What color would you paint your dream house?" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Draw a Rocket Ship",
+                category: "objects",
+                difficulty: "medium",
+                duration: "20 min",
+                emoji: "🚀",
+                description: "Blast off with your own rocket drawing!",
+                materials: ["Paper", "Pencil", "Eraser", "Markers"],
+                steps: [
+                    { title: "Draw the Body", instruction: "Draw a tall oval shape standing up in the middle of your paper.", image: "🥚" },
+                    { title: "Add the Nose", instruction: "Draw a triangle at the top of the oval to make the rocket pointy.", image: "🔺" },
+                    { title: "Add Fins", instruction: "Draw two triangles at the bottom, one on each side, for the fins.", image: "📐", tip: "Fins help the rocket fly straight!" },
+                    { title: "Add a Window", instruction: "Draw a circle in the middle of the rocket body for the window.", image: "⭕" },
+                    { title: "Add Fire", instruction: "Draw flame shapes coming out of the bottom of the rocket.", image: "🔥" },
+                    { title: "Add Stars & Color", instruction: "Draw stars around the rocket. Color it with bright colors!", image: "🚀", tip: "Add planets for a space scene!" }
+                ]
+            },
+            {
+                id: 9,
+                title: "Draw a Robot",
+                category: "characters",
+                difficulty: "medium",
+                duration: "20 min",
+                emoji: "🤖",
+                description: "Create your own friendly robot character!",
+                materials: ["Paper", "Pencil", "Eraser", "Markers or crayons"],
+                steps: [
+                    { title: "Draw the Head", instruction: "Draw a square for the robot's head.", image: "⬜" },
+                    { title: "Add the Face", instruction: "Draw two circles for eyes and a rectangle mouth with lines for teeth.", image: "🤖" },
+                    { title: "Add Antennae", instruction: "Draw two lines on top of the head with circles at the ends.", image: "📡" },
+                    { title: "Draw the Body", instruction: "Draw a bigger rectangle below the head for the body.", image: "⬜" },
+                    { title: "Add Arms & Legs", instruction: "Draw rectangle arms and legs with circles for joints.", image: "🦾", tip: "Robots have joints that bend!" },
+                    { title: "Add Buttons & Color", instruction: "Draw buttons, dials, and panels on the body. Color with metallic colors!", image: "🤖" }
+                ]
+            },
+            {
+                id: 10,
+                title: "Draw a Princess",
+                category: "characters",
+                difficulty: "medium",
+                duration: "25 min",
+                emoji: "👸",
+                description: "Draw a beautiful princess with a crown!",
+                materials: ["Paper", "Pencil", "Eraser", "Colored pencils", "Glitter (optional)"],
+                steps: [
+                    { title: "Draw the Head", instruction: "Draw an oval for the head.", image: "⭕" },
+                    { title: "Add Hair", instruction: "Draw long wavy lines coming down from the head for hair.", image: "〰️", tip: "Princess hair can be any color you like!" },
+                    { title: "Draw the Face", instruction: "Add eyes, a small nose, and a smiling mouth.", image: "😊" },
+                    { title: "Add a Crown", instruction: "Draw a crown on top of the head with points and jewels.", image: "👑" },
+                    { title: "Draw the Dress", instruction: "Draw a triangle shape below the head for a big dress.", image: "👗" },
+                    { title: "Add Details", instruction: "Add sleeves, decorations on the dress, and color everything beautifully!", image: "👸", tip: "Add sparkles and jewels for extra magic!" }
+                ]
+            },
+            {
+                id: 11,
+                title: "Draw a Superhero",
+                category: "characters",
+                difficulty: "hard",
+                duration: "30 min",
+                emoji: "🦸",
+                description: "Create your own superhero character!",
+                materials: ["Paper", "Pencil", "Eraser", "Markers"],
+                steps: [
+                    { title: "Draw the Head", instruction: "Draw an oval for the head. Add a mask shape over the eyes.", image: "🎭" },
+                    { title: "Add the Face", instruction: "Draw determined eyes, a nose, and a confident smile.", image: "😤" },
+                    { title: "Draw the Body", instruction: "Draw a strong body shape - broad shoulders and a narrow waist.", image: "💪" },
+                    { title: "Add the Costume", instruction: "Draw the superhero suit with a logo on the chest.", image: "⭐", tip: "What symbol represents your hero's power?" },
+                    { title: "Add the Cape", instruction: "Draw a flowing cape behind the hero.", image: "🦸" },
+                    { title: "Strike a Pose", instruction: "Draw arms in a flying or powerful pose. Color in bold colors!", image: "🦸", tip: "Superheroes often wear primary colors: red, blue, yellow!" }
+                ]
+            },
+            {
+                id: 12,
+                title: "Draw a Snowman",
+                category: "seasons",
+                difficulty: "easy",
+                duration: "15 min",
+                emoji: "⛄",
+                description: "Build a snowman on paper - no cold hands!",
+                materials: ["Paper", "Pencil", "Eraser", "Colored pencils"],
+                steps: [
+                    { title: "Draw Three Circles", instruction: "Draw three circles stacked on top of each other - big at the bottom, medium in the middle, small on top.", image: "⚪⚪⚪" },
+                    { title: "Add the Face", instruction: "Draw two dots for eyes, a triangle carrot nose, and a curved smile with dots.", image: "😊" },
+                    { title: "Add a Hat", instruction: "Draw a top hat on the snowman's head.", image: "🎩" },
+                    { title: "Add a Scarf", instruction: "Draw a scarf around the neck where the head meets the middle.", image: "🧣" },
+                    { title: "Add Arms", instruction: "Draw stick arms coming out of the middle circle.", image: "🪵" },
+                    { title: "Add Buttons & Snow", instruction: "Draw three buttons down the front. Add snowflakes falling around!", image: "⛄", tip: "Add a snowy ground and some trees!" }
+                ]
+            },
+            {
+                id: 13,
+                title: "Draw a Beach Scene",
+                category: "seasons",
+                difficulty: "medium",
+                duration: "25 min",
+                emoji: "🏖️",
+                description: "Create a sunny beach with ocean waves!",
+                materials: ["Paper", "Pencil", "Eraser", "Crayons or markers"],
+                steps: [
+                    { title: "Draw the Horizon", instruction: "Draw a straight line across the middle of your paper. This separates sky and water.", image: "➖" },
+                    { title: "Add the Beach", instruction: "Draw a curved line at the bottom for the sandy beach.", image: "〰️" },
+                    { title: "Draw the Sun", instruction: "Draw a circle in the sky with lines coming out for rays.", image: "☀️" },
+                    { title: "Add Waves", instruction: "Draw curved wavy lines in the water.", image: "🌊" },
+                    { title: "Draw Beach Items", instruction: "Add an umbrella, towel, beach ball, or sandcastle!", image: "⛱️", tip: "What would you bring to the beach?" },
+                    { title: "Color Your Scene", instruction: "Color the sky blue, sun yellow, sand tan, and water blue-green!", image: "🏖️" }
+                ]
+            },
+            {
+                id: 14,
+                title: "Draw a Pumpkin",
+                category: "seasons",
+                difficulty: "easy",
+                duration: "15 min",
+                emoji: "🎃",
+                description: "Draw a spooky or happy Halloween pumpkin!",
+                materials: ["Paper", "Pencil", "Eraser", "Orange and green colors"],
+                steps: [
+                    { title: "Draw the Shape", instruction: "Draw a wide oval that's a bit flat - like a squished circle.", image: "🟠" },
+                    { title: "Add Lines", instruction: "Draw curved lines from top to bottom to show the pumpkin sections.", image: "〰️" },
+                    { title: "Add the Stem", instruction: "Draw a small rectangle at the top for the stem.", image: "🟩" },
+                    { title: "Draw the Face", instruction: "Draw triangle eyes, a triangle nose, and a jagged mouth for a jack-o-lantern!", image: "🎃", tip: "Make your pumpkin happy, scary, or silly!" },
+                    { title: "Add Details", instruction: "Draw a leaf near the stem if you want. Add some lines for texture.", image: "🍂" },
+                    { title: "Color It!", instruction: "Color the pumpkin orange, stem green, and add a spooky background!", image: "🎃" }
+                ]
+            },
+            {
+                id: 15,
+                title: "Draw a Fish",
+                category: "animals",
+                difficulty: "easy",
+                duration: "10 min",
+                emoji: "🐟",
+                description: "Create a colorful swimming fish!",
+                materials: ["Paper", "Pencil", "Eraser", "Colored pencils"],
+                steps: [
+                    { title: "Draw the Body", instruction: "Draw an oval shape that's pointy on one end.", image: "🥚" },
+                    { title: "Add the Tail", instruction: "Draw a triangle at the pointy end for the tail fin.", image: "📐" },
+                    { title: "Add Fins", instruction: "Draw a curved fin on top and one on the bottom.", image: "🐟" },
+                    { title: "Draw the Eye", instruction: "Add a circle for the eye with a smaller circle inside it.", image: "👁️" },
+                    { title: "Add Scales", instruction: "Draw small curved lines all over the body for scales.", image: "〰️", tip: "Scales overlap like roof tiles!" },
+                    { title: "Color & Add Bubbles", instruction: "Color your fish any color! Add blue water and bubbles around it.", image: "🐟" }
+                ]
+            },
+            {
+                id: 16,
+                title: "Draw a Dinosaur",
+                category: "animals",
+                difficulty: "medium",
+                duration: "20 min",
+                emoji: "🦕",
+                description: "Draw a friendly long-neck dinosaur!",
+                materials: ["Paper", "Pencil", "Eraser", "Green colors"],
+                steps: [
+                    { title: "Draw the Body", instruction: "Draw a large oval in the middle of your paper for the body.", image: "🥚" },
+                    { title: "Add the Neck", instruction: "Draw two curved lines going up from one end of the body for a long neck.", image: "📈" },
+                    { title: "Draw the Head", instruction: "Add a small oval at the top of the neck for the head.", image: "⭕" },
+                    { title: "Add the Tail", instruction: "Draw a long tail going down from the other end of the body.", image: "〰️", tip: "Make the tail thinner at the end!" },
+                    { title: "Add Legs", instruction: "Draw four thick legs under the body.", image: "🦵" },
+                    { title: "Add Details", instruction: "Draw an eye, a smile, and some spots. Color it green!", image: "🦕" }
+                ]
+            }
+        ];
+
+        function renderClasses(filter = 'all') {
+            const grid = document.getElementById('classesGrid');
+            grid.innerHTML = '';
+
+            const filteredClasses = filter === 'all'
+                ? artClasses
+                : artClasses.filter(c => c.category === filter);
+
+            filteredClasses.forEach(artClass => {
+                const card = document.createElement('div');
+                card.className = 'class-card';
+                card.innerHTML = `
+                    <div class="class-preview">${artClass.emoji}</div>
+                    <div class="class-content">
+                        <h3 class="class-title">${artClass.title}</h3>
+                        <div class="class-meta">
+                            <span class="difficulty ${artClass.difficulty}">${artClass.difficulty.charAt(0).toUpperCase() + artClass.difficulty.slice(1)}</span>
+                            <span class="duration">${artClass.duration}</span>
+                        </div>
+                        <p class="class-description">${artClass.description}</p>
+                        <button class="start-btn" onclick="openClass(${artClass.id})">Start Drawing!</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterClasses(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.cat-${category}`).classList.add('active');
+            renderClasses(category);
+        }
+
+        function openClass(id) {
+            const artClass = artClasses.find(c => c.id === id);
+            if (!artClass) return;
+
+            document.getElementById('modalTitle').textContent = artClass.title;
+
+            let stepsHtml = `
+                <div class="materials">
+                    <h3>Materials You'll Need:</h3>
+                    <ul>
+                        ${artClass.materials.map(m => `<li>${m}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="steps">
+            `;
+
+            artClass.steps.forEach((step, index) => {
+                stepsHtml += `
+                    <div class="step">
+                        <div class="step-number">${index + 1}</div>
+                        <div class="step-content">
+                            <h4>${step.title}</h4>
+                            <p>${step.instruction}</p>
+                            <div class="step-image">${step.image}</div>
+                            ${step.tip ? `<div class="tip-box"><strong>Tip:</strong> ${step.tip}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            stepsHtml += '</div>';
+            document.getElementById('modalBody').innerHTML = stepsHtml;
+            document.getElementById('classModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('classModal').classList.remove('active');
+        }
+
+        document.getElementById('classModal').addEventListener('click', (e) => {
+            if (e.target.id === 'classModal') closeModal();
+        });
+
+        renderClasses();
+    </script>
+</body>
+</html>

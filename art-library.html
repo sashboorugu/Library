@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Young Artist Academy - Learn to Draw</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .back-link {
+            padding: 15px 20px;
+        }
+
+        .back-link a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .header {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #666;
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            background: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .category-section {
+            display: none;
+        }
+
+        .category-section.active {
+            display: block;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .lesson-preview {
+            height: 200px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-preview canvas {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .difficulty-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: white;
+        }
+
+        .difficulty-easy { background: #2ecc71; }
+        .difficulty-medium { background: #f39c12; }
+        .difficulty-hard { background: #e74c3c; }
+
+        .lesson-info {
+            padding: 20px;
+        }
+
+        .lesson-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .lesson-info p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .lesson-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .lesson-meta span {
+            color: #999;
+            font-size: 0.85em;
+        }
+
+        .start-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Tutorial Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 25px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8em;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .tutorial-body {
+            padding: 30px;
+        }
+
+        .step {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .step-canvas {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .step-canvas canvas {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .tip-box {
+            background: linear-gradient(45deg, #fff3cd, #ffeaa7);
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 15px;
+        }
+
+        .tip-box strong {
+            color: #d68910;
+        }
+
+        /* Practice Area */
+        .practice-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .practice-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .practice-canvas-container {
+            text-align: center;
+        }
+
+        #practiceCanvas {
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            background: white;
+            cursor: crosshair;
+        }
+
+        .practice-tools {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tool-btn:hover, .tool-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .stroke-sizes {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .stroke-size {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #667eea;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stroke-size.active {
+            background: #667eea;
+        }
+
+        .stroke-size::after {
+            content: '';
+            background: #333;
+            border-radius: 50%;
+        }
+
+        .stroke-size[data-size="2"]::after { width: 4px; height: 4px; }
+        .stroke-size[data-size="5"]::after { width: 8px; height: 8px; }
+        .stroke-size[data-size="10"]::after { width: 14px; height: 14px; }
+
+        .progress-tracker {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .progress-tracker h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .completed-lessons {
+            margin-top: 10px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .step {
+                flex-direction: column;
+            }
+
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="back-link">
+        <a href="index.html">&larr; Back to Home</a>
+    </div>
+
+    <header class="header">
+        <h1>Young Artist Academy</h1>
+        <p>Master the fundamentals of drawing with step-by-step tutorials</p>
+        <span class="age-badge">Ages 7-15</span>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-category="strokes">Basic Strokes</button>
+        <button class="nav-tab" data-category="shapes">2D Shapes</button>
+        <button class="nav-tab" data-category="3d">3D Forms</button>
+        <button class="nav-tab" data-category="perspective">Perspective</button>
+        <button class="nav-tab" data-category="techniques">Techniques</button>
+        <button class="nav-tab" data-category="projects">Projects</button>
+    </nav>
+
+    <main class="main-content">
+        <!-- Basic Strokes Section -->
+        <section class="category-section active" id="strokes">
+            <h2 class="section-title">Basic Strokes - Foundation of Drawing</h2>
+            <div class="lessons-grid" id="strokes-grid"></div>
+        </section>
+
+        <!-- 2D Shapes Section -->
+        <section class="category-section" id="shapes">
+            <h2 class="section-title">2D Shapes - Building Blocks</h2>
+            <div class="lessons-grid" id="shapes-grid"></div>
+        </section>
+
+        <!-- 3D Forms Section -->
+        <section class="category-section" id="3d">
+            <h2 class="section-title">3D Forms - Adding Depth</h2>
+            <div class="lessons-grid" id="3d-grid"></div>
+        </section>
+
+        <!-- Perspective Section -->
+        <section class="category-section" id="perspective">
+            <h2 class="section-title">Perspective - Creating Space</h2>
+            <div class="lessons-grid" id="perspective-grid"></div>
+        </section>
+
+        <!-- Techniques Section -->
+        <section class="category-section" id="techniques">
+            <h2 class="section-title">Drawing Techniques</h2>
+            <div class="lessons-grid" id="techniques-grid"></div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="category-section" id="projects">
+            <h2 class="section-title">Fun Projects</h2>
+            <div class="lessons-grid" id="projects-grid"></div>
+        </section>
+
+        <div class="progress-tracker">
+            <h3>Your Progress</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <p class="completed-lessons"><span id="completedCount">0</span> of <span id="totalCount">0</span> lessons completed</p>
+        </div>
+    </main>
+
+    <!-- Tutorial Modal -->
+    <div class="modal" id="tutorialModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Lesson Title</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="tutorial-body" id="tutorialBody">
+                <!-- Steps will be injected here -->
+            </div>
+            <div class="practice-section">
+                <h3>Practice Area</h3>
+                <div class="practice-canvas-container">
+                    <canvas id="practiceCanvas" width="600" height="400"></canvas>
+                </div>
+                <div class="practice-tools">
+                    <div class="stroke-sizes">
+                        <span>Stroke:</span>
+                        <button class="stroke-size" data-size="2"></button>
+                        <button class="stroke-size active" data-size="5"></button>
+                        <button class="stroke-size" data-size="10"></button>
+                    </div>
+                    <button class="tool-btn" onclick="clearPracticeCanvas()">Clear</button>
+                    <button class="tool-btn" onclick="markComplete()">Mark Complete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lesson Data
+        const lessons = {
+            strokes: [
+                {
+                    id: 'straight-lines',
+                    title: 'Straight Lines',
+                    description: 'Learn to draw confident straight lines - the foundation of all drawing.',
+                    difficulty: 'easy',
+                    duration: '10 min',
+                    steps: [
+                        {
+                            title: 'Hold Your Pencil Correctly',
+                            content: 'Hold your pencil about 2-3cm from the tip. Rest it gently between your thumb and first two fingers. Keep a relaxed grip - squeezing too hard makes shaky lines!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(50, 100);
+                                ctx.lineTo(250, 100);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Draw from the Shoulder',
+                            content: 'For longer lines, move your whole arm from the shoulder, not just your fingers. This gives you smoother, more confident strokes.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                for (let i = 0; i < 5; i++) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(30, 30 + i * 30);
+                                    ctx.lineTo(270, 30 + i * 30);
+                                    ctx.stroke();
+                                }
+                            },
+                            tip: 'Practice drawing lines without lifting your pencil. Speed helps - slow lines wobble more!'
+                        },
+                        {
+                            title: 'Vertical Lines',
+                            content: 'Now try vertical lines. Turn your paper if needed - its okay! Draw from top to bottom.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 2;
+                                for (let i = 0; i < 6; i++) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(30 + i * 45, 20);
+                                    ctx.lineTo(30 + i * 45, 140);
+                                    ctx.stroke();
+                                }
+                            }
+                        },
+                        {
+                            title: 'Diagonal Lines',
+                            content: 'Diagonal lines connect corners. Practice both directions - from top-left to bottom-right, and top-right to bottom-left.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                for (let i = 0; i < 4; i++) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(20 + i * 60, 20);
+                                    ctx.lineTo(60 + i * 60, 140);
+                                    ctx.stroke();
+                                    ctx.beginPath();
+                                    ctx.moveTo(60 + i * 60, 20);
+                                    ctx.lineTo(20 + i * 60, 140);
+                                    ctx.stroke();
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'curved-lines',
+                    title: 'Curved Lines & Arcs',
+                    description: 'Master smooth curves and arcs for organic shapes.',
+                    difficulty: 'easy',
+                    duration: '15 min',
+                    steps: [
+                        {
+                            title: 'The Basic Arc',
+                            content: 'Start with simple arcs like a rainbow shape. Begin at one point, curve smoothly, and end at another. Practice both upward and downward arcs.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.arc(150, 120, 80, Math.PI, 0);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.arc(150, 50, 80, 0, Math.PI);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'S-Curves',
+                            content: 'An S-curve is two arcs joined together. This is one of the most beautiful lines in art!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(50, 30);
+                                ctx.bezierCurveTo(150, 30, 100, 80, 150, 80);
+                                ctx.bezierCurveTo(200, 80, 150, 130, 250, 130);
+                                ctx.stroke();
+                            },
+                            tip: 'Think of how a snake moves - that flowing motion helps you draw better S-curves!'
+                        },
+                        {
+                            title: 'Waves',
+                            content: 'Connect multiple curves to create wave patterns. Keep the height and spacing consistent.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(20, 80);
+                                for (let x = 20; x < 280; x += 5) {
+                                    ctx.lineTo(x, 80 + Math.sin((x - 20) * 0.05) * 40);
+                                }
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Spiral',
+                            content: 'A spiral starts from a center point and curves outward. Start small and gradually make each loop bigger.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                for (let i = 0; i < 720; i++) {
+                                    const angle = i * Math.PI / 180;
+                                    const r = i / 10;
+                                    const x = 150 + r * Math.cos(angle);
+                                    const y = 80 + r * Math.sin(angle);
+                                    if (i === 0) ctx.moveTo(x, y);
+                                    else ctx.lineTo(x, y);
+                                }
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'hatching',
+                    title: 'Hatching & Cross-Hatching',
+                    description: 'Create texture and shading with parallel lines.',
+                    difficulty: 'medium',
+                    duration: '20 min',
+                    steps: [
+                        {
+                            title: 'Basic Hatching',
+                            content: 'Hatching uses parallel lines to create shading. Lines closer together = darker area. Lines farther apart = lighter area.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#333';
+                                ctx.lineWidth = 1;
+                                for (let i = 0; i < 20; i++) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(30 + i * 6, 20);
+                                    ctx.lineTo(30 + i * 6, 140);
+                                    ctx.stroke();
+                                }
+                                for (let i = 0; i < 10; i++) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(170 + i * 12, 20);
+                                    ctx.lineTo(170 + i * 12, 140);
+                                    ctx.stroke();
+                                }
+                            }
+                        },
+                        {
+                            title: 'Cross-Hatching',
+                            content: 'Add a second layer of lines at an angle (usually 45-90 degrees) to create darker values.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#333';
+                                ctx.lineWidth = 1;
+                                // First layer
+                                for (let i = 0; i < 15; i++) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(70 + i * 8, 20);
+                                    ctx.lineTo(70 + i * 8, 140);
+                                    ctx.stroke();
+                                }
+                                // Second layer
+                                for (let i = 0; i < 15; i++) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(70, 20 + i * 8);
+                                    ctx.lineTo(180, 20 + i * 8);
+                                    ctx.stroke();
+                                }
+                            },
+                            tip: 'Keep your strokes in the same direction for each layer. Consistency is key!'
+                        },
+                        {
+                            title: 'Gradient with Hatching',
+                            content: 'Create a smooth gradient from dark to light by gradually increasing the space between lines.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#333';
+                                ctx.lineWidth = 1;
+                                let spacing = 3;
+                                let x = 20;
+                                while (x < 280) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(x, 30);
+                                    ctx.lineTo(x, 130);
+                                    ctx.stroke();
+                                    x += spacing;
+                                    spacing += 0.15;
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'contour',
+                    title: 'Contour Lines',
+                    description: 'Draw flowing lines that follow the form of objects.',
+                    difficulty: 'medium',
+                    duration: '15 min',
+                    steps: [
+                        {
+                            title: 'What are Contour Lines?',
+                            content: 'Contour lines follow the surface of an object, like wrapping a ribbon around it. They show the form and shape.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Draw sphere with contour lines
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 60, 0, Math.PI * 2);
+                                ctx.stroke();
+                                // Horizontal contours
+                                for (let y = -40; y <= 40; y += 20) {
+                                    const r = Math.sqrt(3600 - y * y);
+                                    ctx.beginPath();
+                                    ctx.ellipse(150, 80 + y, r, 8, 0, 0, Math.PI * 2);
+                                    ctx.stroke();
+                                }
+                            }
+                        },
+                        {
+                            title: 'Contours on a Cylinder',
+                            content: 'On a cylinder, contour lines wrap around horizontally, creating ellipses.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 2;
+                                // Cylinder outline
+                                ctx.beginPath();
+                                ctx.moveTo(80, 30);
+                                ctx.lineTo(80, 130);
+                                ctx.moveTo(220, 30);
+                                ctx.lineTo(220, 130);
+                                ctx.stroke();
+                                // Contour ellipses
+                                for (let y = 30; y <= 130; y += 25) {
+                                    ctx.beginPath();
+                                    ctx.ellipse(150, y, 70, 15, 0, 0, Math.PI * 2);
+                                    ctx.stroke();
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'gesture',
+                    title: 'Gesture Lines',
+                    description: 'Quick, flowing lines that capture movement and energy.',
+                    difficulty: 'easy',
+                    duration: '10 min',
+                    steps: [
+                        {
+                            title: 'Capturing Motion',
+                            content: 'Gesture lines are quick, loose strokes that capture the essence of movement. Dont worry about details - focus on the flow!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.lineCap = 'round';
+                                // Simple figure gesture
+                                ctx.beginPath();
+                                ctx.moveTo(150, 20);
+                                ctx.quadraticCurveTo(120, 60, 140, 80);
+                                ctx.quadraticCurveTo(160, 100, 130, 140);
+                                ctx.stroke();
+                            },
+                            tip: 'Set a timer for 30 seconds and try to capture the whole pose. Speed builds confidence!'
+                        },
+                        {
+                            title: 'Action Lines',
+                            content: 'Find the main line of action - the curve that shows the primary movement or direction.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.lineWidth = 4;
+                                ctx.setLineDash([10, 5]);
+                                ctx.beginPath();
+                                ctx.moveTo(80, 140);
+                                ctx.quadraticCurveTo(150, 20, 220, 100);
+                                ctx.stroke();
+                                ctx.setLineDash([]);
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Add simple form around action line
+                                ctx.beginPath();
+                                ctx.ellipse(100, 120, 25, 35, -0.5, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(180, 70, 20, 30, 0.3, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                }
+            ],
+            shapes: [
+                {
+                    id: 'circles',
+                    title: 'Perfect Circles',
+                    description: 'Master drawing circles without tools.',
+                    difficulty: 'easy',
+                    duration: '15 min',
+                    steps: [
+                        {
+                            title: 'The Ghosting Method',
+                            content: 'Before drawing, hover your pencil above the paper and make the circular motion several times. This "ghosts" the shape. Then confidently draw it in one motion.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                ctx.setLineDash([5, 5]);
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 50, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.setLineDash([]);
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 50, 0, Math.PI * 2);
+                                ctx.stroke();
+                            },
+                            tip: 'Rotate your paper so your hand moves in its most comfortable arc direction.'
+                        },
+                        {
+                            title: 'Different Sizes',
+                            content: 'Practice circles of all sizes. Smaller circles use finger movement, larger ones need wrist or arm movement.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                const sizes = [15, 25, 40, 55];
+                                sizes.forEach((r, i) => {
+                                    ctx.beginPath();
+                                    ctx.arc(50 + i * 65, 80, r, 0, Math.PI * 2);
+                                    ctx.stroke();
+                                });
+                            }
+                        },
+                        {
+                            title: 'Ellipses (Ovals)',
+                            content: 'An ellipse is a stretched circle. Practice different widths and angles.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.ellipse(80, 80, 50, 25, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(200, 80, 30, 50, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'squares-rectangles',
+                    title: 'Squares & Rectangles',
+                    description: 'Draw clean squares and rectangles with straight edges.',
+                    difficulty: 'easy',
+                    duration: '12 min',
+                    steps: [
+                        {
+                            title: 'The Four-Line Square',
+                            content: 'Draw each side as a separate line. Start with the top, then right side, bottom, and left. Make sure corners meet cleanly.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.strokeRect(100, 30, 100, 100);
+                            }
+                        },
+                        {
+                            title: 'Keep Sides Parallel',
+                            content: 'The opposite sides of a rectangle should be parallel (same angle). Check by looking at the negative space around your shape.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 2;
+                                ctx.strokeRect(30, 40, 80, 80);
+                                ctx.strokeRect(130, 30, 130, 60);
+                                ctx.strokeRect(130, 100, 60, 40);
+                            }
+                        },
+                        {
+                            title: 'Rotated Rectangles',
+                            content: 'Practice drawing rectangles at angles. This is important for drawing objects in perspective later.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                ctx.save();
+                                ctx.translate(100, 80);
+                                ctx.rotate(Math.PI / 6);
+                                ctx.strokeRect(-40, -30, 80, 60);
+                                ctx.restore();
+                                ctx.save();
+                                ctx.translate(200, 80);
+                                ctx.rotate(-Math.PI / 4);
+                                ctx.strokeRect(-35, -25, 70, 50);
+                                ctx.restore();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'triangles',
+                    title: 'Triangles',
+                    description: 'Learn different types of triangles and how to draw them.',
+                    difficulty: 'easy',
+                    duration: '12 min',
+                    steps: [
+                        {
+                            title: 'Equilateral Triangle',
+                            content: 'All three sides are equal length. Start with the base, then draw two lines that meet at a point above the center.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(150, 20);
+                                ctx.lineTo(80, 130);
+                                ctx.lineTo(220, 130);
+                                ctx.closePath();
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Right Triangle',
+                            content: 'Has one 90-degree corner (like the corner of a book). Very useful for perspective drawing.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(60, 130);
+                                ctx.lineTo(60, 30);
+                                ctx.lineTo(200, 130);
+                                ctx.closePath();
+                                ctx.stroke();
+                                // Right angle marker
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.lineWidth = 2;
+                                ctx.strokeRect(60, 110, 20, 20);
+                            }
+                        },
+                        {
+                            title: 'Isoceles & Scalene',
+                            content: 'Isoceles has two equal sides. Scalene has all different sides. Practice both!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Isoceles
+                                ctx.beginPath();
+                                ctx.moveTo(80, 30);
+                                ctx.lineTo(40, 130);
+                                ctx.lineTo(120, 130);
+                                ctx.closePath();
+                                ctx.stroke();
+                                // Scalene
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(180, 50);
+                                ctx.lineTo(150, 130);
+                                ctx.lineTo(260, 100);
+                                ctx.closePath();
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'polygons',
+                    title: 'Polygons',
+                    description: 'Draw pentagons, hexagons, and other multi-sided shapes.',
+                    difficulty: 'medium',
+                    duration: '18 min',
+                    steps: [
+                        {
+                            title: 'Pentagon (5 sides)',
+                            content: 'Draw a circle lightly first, then mark 5 evenly spaced points around it. Connect the dots!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                ctx.setLineDash([5, 5]);
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 60, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.setLineDash([]);
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                for (let i = 0; i < 5; i++) {
+                                    const angle = (i * 2 * Math.PI / 5) - Math.PI / 2;
+                                    const x = 150 + 60 * Math.cos(angle);
+                                    const y = 80 + 60 * Math.sin(angle);
+                                    if (i === 0) ctx.moveTo(x, y);
+                                    else ctx.lineTo(x, y);
+                                }
+                                ctx.closePath();
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Hexagon (6 sides)',
+                            content: 'Like a honeycomb cell! Six equal sides with 120-degree angles.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                for (let i = 0; i < 6; i++) {
+                                    const angle = (i * Math.PI / 3);
+                                    const x = 150 + 60 * Math.cos(angle);
+                                    const y = 80 + 60 * Math.sin(angle);
+                                    if (i === 0) ctx.moveTo(x, y);
+                                    else ctx.lineTo(x, y);
+                                }
+                                ctx.closePath();
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Star Shapes',
+                            content: 'Draw a star by connecting every other point of a polygon, or by overlapping two triangles.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#f39c12';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                for (let i = 0; i < 5; i++) {
+                                    const angle = (i * 4 * Math.PI / 5) - Math.PI / 2;
+                                    const x = 150 + 50 * Math.cos(angle);
+                                    const y = 80 + 50 * Math.sin(angle);
+                                    if (i === 0) ctx.moveTo(x, y);
+                                    else ctx.lineTo(x, y);
+                                }
+                                ctx.closePath();
+                                ctx.stroke();
+                            },
+                            tip: 'For a 5-point star, connect every second point of a pentagon!'
+                        }
+                    ]
+                },
+                {
+                    id: 'organic-shapes',
+                    title: 'Organic Shapes',
+                    description: 'Draw natural, flowing shapes found in nature.',
+                    difficulty: 'easy',
+                    duration: '15 min',
+                    steps: [
+                        {
+                            title: 'Blob Shapes',
+                            content: 'Organic shapes are irregular and natural-looking. Think of clouds, puddles, or amoebas.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(80, 80);
+                                ctx.bezierCurveTo(60, 40, 120, 20, 160, 50);
+                                ctx.bezierCurveTo(200, 30, 240, 60, 220, 100);
+                                ctx.bezierCurveTo(250, 130, 180, 140, 140, 120);
+                                ctx.bezierCurveTo(100, 140, 50, 120, 80, 80);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Leaf Shapes',
+                            content: 'Leaves combine curves in beautiful ways. Start with a center line, then add curved edges.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#27ae60';
+                                ctx.lineWidth = 2;
+                                // Center vein
+                                ctx.beginPath();
+                                ctx.moveTo(150, 140);
+                                ctx.quadraticCurveTo(150, 80, 150, 20);
+                                ctx.stroke();
+                                // Leaf outline
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(150, 140);
+                                ctx.quadraticCurveTo(80, 100, 150, 20);
+                                ctx.quadraticCurveTo(220, 100, 150, 140);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                }
+            ],
+            '3d': [
+                {
+                    id: 'cube',
+                    title: 'Drawing a Cube',
+                    description: 'Transform a square into a 3D cube.',
+                    difficulty: 'medium',
+                    duration: '20 min',
+                    steps: [
+                        {
+                            title: 'Start with a Square',
+                            content: 'Draw a square for the front face of the cube. Make it slightly off-center to leave room for the 3D effect.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.strokeRect(80, 50, 80, 80);
+                            }
+                        },
+                        {
+                            title: 'Add Diagonal Lines',
+                            content: 'From the top-right and bottom-right corners, draw parallel diagonal lines going up and to the right.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.strokeRect(80, 50, 80, 80);
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(160, 50);
+                                ctx.lineTo(210, 20);
+                                ctx.moveTo(160, 130);
+                                ctx.lineTo(210, 100);
+                                ctx.moveTo(80, 50);
+                                ctx.lineTo(130, 20);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Complete the Cube',
+                            content: 'Connect the diagonal lines to form the top and side faces. All parallel edges should remain parallel!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                // Front face
+                                ctx.strokeRect(80, 50, 80, 80);
+                                // Back edges
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(160, 50);
+                                ctx.lineTo(210, 20);
+                                ctx.lineTo(210, 100);
+                                ctx.lineTo(160, 130);
+                                ctx.moveTo(210, 20);
+                                ctx.lineTo(130, 20);
+                                ctx.lineTo(80, 50);
+                                ctx.stroke();
+                            },
+                            tip: 'The back edges are often drawn lighter or dashed to show they are behind.'
+                        }
+                    ]
+                },
+                {
+                    id: 'cylinder',
+                    title: 'Drawing a Cylinder',
+                    description: 'Create a 3D cylinder from circles and lines.',
+                    difficulty: 'medium',
+                    duration: '18 min',
+                    steps: [
+                        {
+                            title: 'Draw an Ellipse',
+                            content: 'The top of a cylinder viewed from an angle looks like an ellipse (oval), not a circle.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.ellipse(150, 40, 60, 20, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add Vertical Sides',
+                            content: 'Draw two vertical lines from the edges of the top ellipse going straight down.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.ellipse(150, 40, 60, 20, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(90, 40);
+                                ctx.lineTo(90, 120);
+                                ctx.moveTo(210, 40);
+                                ctx.lineTo(210, 120);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add the Bottom',
+                            content: 'Draw another ellipse at the bottom. Only the front half is visible!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.ellipse(150, 40, 60, 20, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.moveTo(90, 40);
+                                ctx.lineTo(90, 120);
+                                ctx.moveTo(210, 40);
+                                ctx.lineTo(210, 120);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(150, 120, 60, 20, 0, 0, Math.PI);
+                                ctx.stroke();
+                                // Hidden back
+                                ctx.strokeStyle = '#ccc';
+                                ctx.setLineDash([5, 5]);
+                                ctx.beginPath();
+                                ctx.ellipse(150, 120, 60, 20, 0, Math.PI, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.setLineDash([]);
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'sphere',
+                    title: 'Drawing a Sphere',
+                    description: 'Make a circle look like a 3D ball.',
+                    difficulty: 'medium',
+                    duration: '20 min',
+                    steps: [
+                        {
+                            title: 'Start with a Circle',
+                            content: 'A sphere starts as a perfect circle. Draw it lightly - well add shading to make it 3D.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 60, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add Contour Lines',
+                            content: 'Curved lines across the surface show the roundness. Think of latitude lines on a globe.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 60, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.ellipse(150, 80, 60, 20, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(150, 80, 20, 60, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Core Shadow & Highlight',
+                            content: 'Light hits one side, creating a highlight. The opposite side is darker. Add a small reflected light on the dark edge.',
+                            draw: (ctx) => {
+                                // Gradient fill
+                                const gradient = ctx.createRadialGradient(120, 50, 10, 150, 80, 60);
+                                gradient.addColorStop(0, '#fff');
+                                gradient.addColorStop(0.5, '#667eea');
+                                gradient.addColorStop(1, '#2d3561');
+                                ctx.fillStyle = gradient;
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 60, 0, Math.PI * 2);
+                                ctx.fill();
+                                // Highlight
+                                ctx.fillStyle = 'rgba(255,255,255,0.8)';
+                                ctx.beginPath();
+                                ctx.arc(120, 55, 15, 0, Math.PI * 2);
+                                ctx.fill();
+                            },
+                            tip: 'The highlight position shows where the light source is coming from.'
+                        }
+                    ]
+                },
+                {
+                    id: 'cone',
+                    title: 'Drawing a Cone',
+                    description: 'Create a 3D cone from basic shapes.',
+                    difficulty: 'medium',
+                    duration: '15 min',
+                    steps: [
+                        {
+                            title: 'Base Ellipse',
+                            content: 'Start with an ellipse for the base of the cone.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.ellipse(150, 120, 60, 20, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add the Point',
+                            content: 'Draw two lines from the edges of the ellipse meeting at a single point above.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.ellipse(150, 120, 60, 20, 0, 0, Math.PI);
+                                ctx.stroke();
+                                ctx.strokeStyle = '#ccc';
+                                ctx.setLineDash([5, 5]);
+                                ctx.beginPath();
+                                ctx.ellipse(150, 120, 60, 20, 0, Math.PI, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.setLineDash([]);
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(90, 120);
+                                ctx.lineTo(150, 20);
+                                ctx.lineTo(210, 120);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'pyramid',
+                    title: 'Drawing a Pyramid',
+                    description: 'Build a 3D pyramid step by step.',
+                    difficulty: 'medium',
+                    duration: '18 min',
+                    steps: [
+                        {
+                            title: 'Draw the Base',
+                            content: 'Start with a diamond shape (square viewed at an angle) for the base.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(150, 100);
+                                ctx.lineTo(80, 130);
+                                ctx.lineTo(150, 150);
+                                ctx.lineTo(220, 130);
+                                ctx.closePath();
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add the Peak',
+                            content: 'Draw lines from each corner of the base to a single point (apex) above the center.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                // Base
+                                ctx.beginPath();
+                                ctx.moveTo(150, 100);
+                                ctx.lineTo(80, 130);
+                                ctx.lineTo(150, 150);
+                                ctx.lineTo(220, 130);
+                                ctx.closePath();
+                                ctx.stroke();
+                                // Edges to apex
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(150, 100);
+                                ctx.lineTo(150, 30);
+                                ctx.moveTo(220, 130);
+                                ctx.lineTo(150, 30);
+                                ctx.moveTo(150, 150);
+                                ctx.lineTo(150, 30);
+                                ctx.stroke();
+                                // Hidden edge
+                                ctx.strokeStyle = '#ccc';
+                                ctx.setLineDash([5, 5]);
+                                ctx.beginPath();
+                                ctx.moveTo(80, 130);
+                                ctx.lineTo(150, 30);
+                                ctx.stroke();
+                                ctx.setLineDash([]);
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'torus',
+                    title: 'Drawing a Torus (Donut)',
+                    description: 'Create a 3D donut shape.',
+                    difficulty: 'hard',
+                    duration: '25 min',
+                    steps: [
+                        {
+                            title: 'Outer Ellipse',
+                            content: 'Start with a large ellipse for the outer edge of the donut.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.ellipse(150, 80, 80, 35, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Inner Hole',
+                            content: 'Add a smaller ellipse inside for the hole. The hole is also elliptical from this angle.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.ellipse(150, 80, 80, 35, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.ellipse(150, 80, 30, 12, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add Thickness',
+                            content: 'Draw curved lines connecting the outer and inner edges to show the rounded tube shape.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                // Outer top
+                                ctx.beginPath();
+                                ctx.ellipse(150, 60, 80, 35, 0, Math.PI, Math.PI * 2);
+                                ctx.stroke();
+                                // Outer bottom
+                                ctx.beginPath();
+                                ctx.ellipse(150, 100, 80, 35, 0, 0, Math.PI);
+                                ctx.stroke();
+                                // Inner hole
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.ellipse(150, 75, 30, 12, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                // Connecting curves
+                                ctx.beginPath();
+                                ctx.ellipse(70, 80, 20, 8, Math.PI/2, -Math.PI/2, Math.PI/2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(230, 80, 20, 8, Math.PI/2, Math.PI/2, -Math.PI/2);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                }
+            ],
+            perspective: [
+                {
+                    id: 'one-point',
+                    title: 'One-Point Perspective',
+                    description: 'Learn the basics of perspective drawing.',
+                    difficulty: 'medium',
+                    duration: '25 min',
+                    steps: [
+                        {
+                            title: 'The Horizon Line',
+                            content: 'Draw a horizontal line across your paper. This represents eye level - where sky meets ground.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 80);
+                                ctx.lineTo(300, 80);
+                                ctx.stroke();
+                                ctx.fillStyle = '#e74c3c';
+                                ctx.font = '12px Arial';
+                                ctx.fillText('Horizon Line', 10, 75);
+                            }
+                        },
+                        {
+                            title: 'The Vanishing Point',
+                            content: 'Mark a single point on the horizon. All depth lines will converge (meet) at this point.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 80);
+                                ctx.lineTo(300, 80);
+                                ctx.stroke();
+                                ctx.fillStyle = '#667eea';
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 6, 0, Math.PI * 2);
+                                ctx.fill();
+                                ctx.fillStyle = '#667eea';
+                                ctx.font = '12px Arial';
+                                ctx.fillText('Vanishing Point', 125, 70);
+                            }
+                        },
+                        {
+                            title: 'Drawing a Road',
+                            content: 'Draw two lines from the bottom corners to the vanishing point. This creates a road going into the distance!',
+                            draw: (ctx) => {
+                                // Horizon
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 80);
+                                ctx.lineTo(300, 80);
+                                ctx.stroke();
+                                // VP
+                                ctx.fillStyle = '#667eea';
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 4, 0, Math.PI * 2);
+                                ctx.fill();
+                                // Road
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(50, 160);
+                                ctx.lineTo(150, 80);
+                                ctx.moveTo(250, 160);
+                                ctx.lineTo(150, 80);
+                                ctx.stroke();
+                                // Center line
+                                ctx.strokeStyle = '#f39c12';
+                                ctx.setLineDash([10, 10]);
+                                ctx.beginPath();
+                                ctx.moveTo(150, 160);
+                                ctx.lineTo(150, 80);
+                                ctx.stroke();
+                                ctx.setLineDash([]);
+                            },
+                            tip: 'Objects appear smaller as they get closer to the vanishing point!'
+                        },
+                        {
+                            title: 'Adding Boxes',
+                            content: 'To draw a box in one-point perspective, start with a rectangle (front face), then connect corners to the vanishing point.',
+                            draw: (ctx) => {
+                                // Horizon
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 50);
+                                ctx.lineTo(300, 50);
+                                ctx.stroke();
+                                ctx.fillStyle = '#667eea';
+                                ctx.beginPath();
+                                ctx.arc(150, 50, 3, 0, Math.PI * 2);
+                                ctx.fill();
+                                // Box
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                ctx.strokeRect(50, 80, 60, 60);
+                                // Perspective lines
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(110, 80);
+                                ctx.lineTo(150, 50);
+                                ctx.moveTo(110, 140);
+                                ctx.lineTo(150, 50);
+                                ctx.moveTo(50, 80);
+                                ctx.lineTo(150, 50);
+                                ctx.stroke();
+                                // Back edge
+                                ctx.beginPath();
+                                ctx.moveTo(130, 65);
+                                ctx.lineTo(130, 110);
+                                ctx.lineTo(90, 110);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'two-point',
+                    title: 'Two-Point Perspective',
+                    description: 'Draw objects at an angle with two vanishing points.',
+                    difficulty: 'hard',
+                    duration: '30 min',
+                    steps: [
+                        {
+                            title: 'Two Vanishing Points',
+                            content: 'Place two points on the horizon line, one on each side. These represent where parallel lines going in different directions converge.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 70);
+                                ctx.lineTo(300, 70);
+                                ctx.stroke();
+                                ctx.fillStyle = '#667eea';
+                                ctx.beginPath();
+                                ctx.arc(30, 70, 5, 0, Math.PI * 2);
+                                ctx.fill();
+                                ctx.beginPath();
+                                ctx.arc(270, 70, 5, 0, Math.PI * 2);
+                                ctx.fill();
+                                ctx.font = '10px Arial';
+                                ctx.fillText('VP1', 22, 60);
+                                ctx.fillText('VP2', 262, 60);
+                            }
+                        },
+                        {
+                            title: 'Start with a Vertical Edge',
+                            content: 'Draw a vertical line - this is the corner of your box closest to you. It stays truly vertical.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 70);
+                                ctx.lineTo(300, 70);
+                                ctx.stroke();
+                                ctx.fillStyle = '#667eea';
+                                ctx.beginPath();
+                                ctx.arc(30, 70, 3, 0, Math.PI * 2);
+                                ctx.arc(270, 70, 3, 0, Math.PI * 2);
+                                ctx.fill();
+                                // Vertical edge
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(150, 50);
+                                ctx.lineTo(150, 130);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Connect to Both Points',
+                            content: 'From the top and bottom of your vertical line, draw lines to BOTH vanishing points.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 70);
+                                ctx.lineTo(300, 70);
+                                ctx.stroke();
+                                ctx.fillStyle = '#667eea';
+                                ctx.beginPath();
+                                ctx.arc(30, 70, 3, 0, Math.PI * 2);
+                                ctx.arc(270, 70, 3, 0, Math.PI * 2);
+                                ctx.fill();
+                                // Vertical edge
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(150, 50);
+                                ctx.lineTo(150, 130);
+                                ctx.stroke();
+                                // To VP1
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(150, 50);
+                                ctx.lineTo(30, 70);
+                                ctx.moveTo(150, 130);
+                                ctx.lineTo(30, 70);
+                                ctx.stroke();
+                                // To VP2
+                                ctx.beginPath();
+                                ctx.moveTo(150, 50);
+                                ctx.lineTo(270, 70);
+                                ctx.moveTo(150, 130);
+                                ctx.lineTo(270, 70);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Complete the Box',
+                            content: 'Add vertical lines for the back edges, then connect them with lines to the opposite vanishing points.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 70);
+                                ctx.lineTo(300, 70);
+                                ctx.stroke();
+                                // Complete box
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Front vertical
+                                ctx.beginPath();
+                                ctx.moveTo(150, 50);
+                                ctx.lineTo(150, 130);
+                                ctx.stroke();
+                                // Left side
+                                ctx.beginPath();
+                                ctx.moveTo(150, 50);
+                                ctx.lineTo(80, 60);
+                                ctx.lineTo(80, 115);
+                                ctx.lineTo(150, 130);
+                                ctx.stroke();
+                                // Right side
+                                ctx.beginPath();
+                                ctx.moveTo(150, 50);
+                                ctx.lineTo(210, 58);
+                                ctx.lineTo(210, 120);
+                                ctx.lineTo(150, 130);
+                                ctx.stroke();
+                                // Top
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(80, 60);
+                                ctx.lineTo(140, 68);
+                                ctx.lineTo(210, 58);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'foreshortening',
+                    title: 'Foreshortening',
+                    description: 'Draw objects pointing toward or away from the viewer.',
+                    difficulty: 'hard',
+                    duration: '25 min',
+                    steps: [
+                        {
+                            title: 'What is Foreshortening?',
+                            content: 'When something points toward you, it looks shorter than it actually is. A pencil pointing at you looks like just a circle!',
+                            draw: (ctx) => {
+                                // Top view cylinder
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.ellipse(80, 80, 35, 35, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.arc(80, 80, 10, 0, Math.PI * 2);
+                                ctx.stroke();
+                                // Side view cylinder
+                                ctx.beginPath();
+                                ctx.ellipse(200, 80, 15, 40, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.moveTo(185, 80);
+                                ctx.lineTo(185, 140);
+                                ctx.moveTo(215, 80);
+                                ctx.lineTo(215, 140);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(200, 140, 15, 6, 0, 0, Math.PI);
+                                ctx.stroke();
+                                // Labels
+                                ctx.fillStyle = '#333';
+                                ctx.font = '11px Arial';
+                                ctx.fillText('Pointing at you', 45, 140);
+                                ctx.fillText('Side view', 175, 155);
+                            }
+                        },
+                        {
+                            title: 'Overlapping Shows Depth',
+                            content: 'When parts overlap, the front part hides the back. This is the key to foreshortening.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                // Arm reaching forward
+                                ctx.beginPath();
+                                ctx.ellipse(150, 80, 50, 30, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(150, 100, 35, 20, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(150, 115, 25, 15, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                // Hand
+                                ctx.beginPath();
+                                ctx.arc(150, 130, 20, 0, Math.PI * 2);
+                                ctx.stroke();
+                            },
+                            tip: 'Think of stacking coins - each layer overlaps and hides part of the one behind it.'
+                        }
+                    ]
+                }
+            ],
+            techniques: [
+                {
+                    id: 'line-weight',
+                    title: 'Line Weight Variation',
+                    description: 'Use thick and thin lines to add depth and interest.',
+                    difficulty: 'easy',
+                    duration: '12 min',
+                    steps: [
+                        {
+                            title: 'Why Line Weight Matters',
+                            content: 'Varying your line thickness makes drawings more dynamic. Thick lines come forward, thin lines recede.',
+                            draw: (ctx) => {
+                                // Thick lines (foreground)
+                                ctx.strokeStyle = '#333';
+                                ctx.lineWidth = 5;
+                                ctx.beginPath();
+                                ctx.moveTo(50, 130);
+                                ctx.lineTo(100, 60);
+                                ctx.lineTo(150, 130);
+                                ctx.stroke();
+                                // Medium lines
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(120, 130);
+                                ctx.lineTo(170, 70);
+                                ctx.lineTo(220, 130);
+                                ctx.stroke();
+                                // Thin lines (background)
+                                ctx.lineWidth = 1;
+                                ctx.strokeStyle = '#999';
+                                ctx.beginPath();
+                                ctx.moveTo(180, 130);
+                                ctx.lineTo(230, 80);
+                                ctx.lineTo(280, 130);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Thick at Overlaps',
+                            content: 'Where lines cross or shapes overlap, use thicker lines. This emphasizes the overlap.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                // Circle with varying line weight
+                                ctx.lineWidth = 4;
+                                ctx.beginPath();
+                                ctx.arc(100, 80, 40, 0, Math.PI * 0.5);
+                                ctx.stroke();
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.arc(100, 80, 40, Math.PI * 0.5, Math.PI);
+                                ctx.stroke();
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.arc(100, 80, 40, Math.PI, Math.PI * 1.5);
+                                ctx.stroke();
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.arc(100, 80, 40, Math.PI * 1.5, Math.PI * 2);
+                                ctx.stroke();
+                                // Overlapping circles
+                                ctx.lineWidth = 4;
+                                ctx.beginPath();
+                                ctx.arc(200, 70, 35, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.arc(230, 90, 35, Math.PI * 0.7, Math.PI * 2.3);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'construction-lines',
+                    title: 'Construction Lines',
+                    description: 'Use light guide lines to build complex drawings.',
+                    difficulty: 'medium',
+                    duration: '18 min',
+                    steps: [
+                        {
+                            title: 'Start Light',
+                            content: 'Begin every drawing with light, loose lines. These guide lines can be erased or drawn over later.',
+                            draw: (ctx) => {
+                                // Light construction lines
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 50, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.moveTo(150, 30);
+                                ctx.lineTo(150, 130);
+                                ctx.moveTo(100, 80);
+                                ctx.lineTo(200, 80);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Build the Form',
+                            content: 'Use basic shapes as a foundation. A head starts as a circle with guidelines.',
+                            draw: (ctx) => {
+                                // Construction
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.arc(150, 70, 45, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.moveTo(150, 25);
+                                ctx.lineTo(150, 130);
+                                ctx.moveTo(105, 70);
+                                ctx.lineTo(195, 70);
+                                ctx.stroke();
+                                // Refined drawing
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Face outline
+                                ctx.beginPath();
+                                ctx.arc(150, 65, 45, Math.PI * 0.15, Math.PI * 0.85, true);
+                                ctx.quadraticCurveTo(150, 130, 150 + 45 * Math.cos(Math.PI * 0.15), 65 + 45 * Math.sin(Math.PI * 0.15));
+                                ctx.stroke();
+                                // Eyes on guideline
+                                ctx.beginPath();
+                                ctx.arc(130, 70, 8, 0, Math.PI * 2);
+                                ctx.arc(170, 70, 8, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'negative-space',
+                    title: 'Drawing Negative Space',
+                    description: 'See and draw the space around objects.',
+                    difficulty: 'medium',
+                    duration: '15 min',
+                    steps: [
+                        {
+                            title: 'What is Negative Space?',
+                            content: 'Negative space is the empty area around and between objects. Drawing this space helps you see shapes more accurately.',
+                            draw: (ctx) => {
+                                // Fill negative space
+                                ctx.fillStyle = '#667eea';
+                                ctx.fillRect(50, 30, 200, 120);
+                                // Cut out positive shape
+                                ctx.fillStyle = 'white';
+                                ctx.beginPath();
+                                ctx.moveTo(150, 40);
+                                ctx.lineTo(100, 140);
+                                ctx.lineTo(200, 140);
+                                ctx.closePath();
+                                ctx.fill();
+                                // Label
+                                ctx.fillStyle = 'white';
+                                ctx.font = '11px Arial';
+                                ctx.fillText('Negative', 60, 60);
+                                ctx.fillText('Space', 70, 75);
+                                ctx.fillStyle = '#667eea';
+                                ctx.fillText('Positive', 135, 110);
+                                ctx.fillText('Shape', 140, 125);
+                            }
+                        },
+                        {
+                            title: 'Practice Exercise',
+                            content: 'Look at a chair. Instead of drawing the chair, draw the shapes of space you see THROUGH and around it.',
+                            draw: (ctx) => {
+                                // Simple chair outline
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Back
+                                ctx.strokeRect(100, 30, 100, 60);
+                                // Seat
+                                ctx.strokeRect(90, 90, 120, 15);
+                                // Legs
+                                ctx.beginPath();
+                                ctx.moveTo(100, 105);
+                                ctx.lineTo(95, 150);
+                                ctx.moveTo(200, 105);
+                                ctx.lineTo(205, 150);
+                                ctx.stroke();
+                                // Negative spaces highlighted
+                                ctx.fillStyle = 'rgba(102, 126, 234, 0.3)';
+                                ctx.fillRect(100, 30, 100, 60);
+                                ctx.beginPath();
+                                ctx.moveTo(90, 105);
+                                ctx.lineTo(95, 150);
+                                ctx.lineTo(205, 150);
+                                ctx.lineTo(210, 105);
+                                ctx.closePath();
+                                ctx.fill();
+                            },
+                            tip: 'Squint your eyes to see shapes more simply. Details disappear, leaving basic forms.'
+                        }
+                    ]
+                },
+                {
+                    id: 'symmetry',
+                    title: 'Drawing Symmetry',
+                    description: 'Create balanced, symmetrical drawings.',
+                    difficulty: 'easy',
+                    duration: '15 min',
+                    steps: [
+                        {
+                            title: 'Center Line Method',
+                            content: 'Draw a light vertical line down the center. Whatever you draw on one side, mirror on the other.',
+                            draw: (ctx) => {
+                                // Center line
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.setLineDash([5, 5]);
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(150, 10);
+                                ctx.lineTo(150, 150);
+                                ctx.stroke();
+                                ctx.setLineDash([]);
+                                // Symmetrical shape
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(150, 20);
+                                ctx.bezierCurveTo(200, 40, 210, 100, 150, 140);
+                                ctx.bezierCurveTo(90, 100, 100, 40, 150, 20);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Checking Symmetry',
+                            content: 'Flip your paper (or look at it in a mirror) to spot asymmetry. Errors become obvious when reversed!',
+                            draw: (ctx) => {
+                                // Left half detailed
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(150, 30);
+                                ctx.quadraticCurveTo(80, 50, 90, 80);
+                                ctx.quadraticCurveTo(70, 100, 100, 130);
+                                ctx.lineTo(150, 130);
+                                ctx.stroke();
+                                // Right half (reflected)
+                                ctx.beginPath();
+                                ctx.moveTo(150, 30);
+                                ctx.quadraticCurveTo(220, 50, 210, 80);
+                                ctx.quadraticCurveTo(230, 100, 200, 130);
+                                ctx.lineTo(150, 130);
+                                ctx.stroke();
+                                // Center line
+                                ctx.strokeStyle = '#ccc';
+                                ctx.setLineDash([3, 3]);
+                                ctx.beginPath();
+                                ctx.moveTo(150, 20);
+                                ctx.lineTo(150, 140);
+                                ctx.stroke();
+                                ctx.setLineDash([]);
+                            }
+                        }
+                    ]
+                }
+            ],
+            projects: [
+                {
+                    id: 'simple-house',
+                    title: 'Draw a 3D House',
+                    description: 'Combine shapes to create a simple house.',
+                    difficulty: 'easy',
+                    duration: '20 min',
+                    steps: [
+                        {
+                            title: 'The Front Wall',
+                            content: 'Start with a square or rectangle for the front of the house.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.strokeRect(80, 60, 100, 80);
+                            }
+                        },
+                        {
+                            title: 'Add the Roof',
+                            content: 'Draw a triangle on top. The peak should be centered above the rectangle.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.strokeRect(80, 60, 100, 80);
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(70, 60);
+                                ctx.lineTo(130, 15);
+                                ctx.lineTo(190, 60);
+                                ctx.closePath();
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Make it 3D',
+                            content: 'Add the side of the house with parallel diagonal lines, then connect them.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Front
+                                ctx.strokeRect(60, 60, 100, 80);
+                                // Roof front
+                                ctx.beginPath();
+                                ctx.moveTo(50, 60);
+                                ctx.lineTo(110, 15);
+                                ctx.lineTo(170, 60);
+                                ctx.stroke();
+                                // Side wall
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(160, 60);
+                                ctx.lineTo(220, 40);
+                                ctx.lineTo(220, 120);
+                                ctx.lineTo(160, 140);
+                                ctx.stroke();
+                                // Side roof
+                                ctx.beginPath();
+                                ctx.moveTo(170, 60);
+                                ctx.lineTo(220, 40);
+                                ctx.moveTo(110, 15);
+                                ctx.lineTo(170, 0);
+                                ctx.lineTo(220, 40);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add Details',
+                            content: 'Add a door, windows, and a chimney to complete your house!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Front
+                                ctx.strokeRect(60, 60, 100, 80);
+                                // Roof
+                                ctx.beginPath();
+                                ctx.moveTo(50, 60);
+                                ctx.lineTo(110, 15);
+                                ctx.lineTo(170, 60);
+                                ctx.stroke();
+                                // Side
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(160, 60);
+                                ctx.lineTo(210, 45);
+                                ctx.lineTo(210, 115);
+                                ctx.lineTo(160, 140);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.moveTo(170, 60);
+                                ctx.lineTo(210, 45);
+                                ctx.moveTo(110, 15);
+                                ctx.lineTo(160, 5);
+                                ctx.lineTo(210, 45);
+                                ctx.stroke();
+                                // Door
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.strokeRect(95, 100, 30, 40);
+                                ctx.beginPath();
+                                ctx.arc(120, 120, 3, 0, Math.PI * 2);
+                                ctx.stroke();
+                                // Window
+                                ctx.strokeStyle = '#3498db';
+                                ctx.strokeRect(75, 75, 25, 20);
+                                ctx.beginPath();
+                                ctx.moveTo(87, 75);
+                                ctx.lineTo(87, 95);
+                                ctx.moveTo(75, 85);
+                                ctx.lineTo(100, 85);
+                                ctx.stroke();
+                                ctx.strokeRect(130, 75, 25, 20);
+                                ctx.beginPath();
+                                ctx.moveTo(142, 75);
+                                ctx.lineTo(142, 95);
+                                ctx.moveTo(130, 85);
+                                ctx.lineTo(155, 85);
+                                ctx.stroke();
+                                // Chimney
+                                ctx.strokeStyle = '#95a5a6';
+                                ctx.fillStyle = '#bdc3c7';
+                                ctx.fillRect(135, 5, 20, 25);
+                                ctx.strokeRect(135, 5, 20, 25);
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'tree',
+                    title: 'Draw a Tree',
+                    description: 'Create a realistic tree with trunk and foliage.',
+                    difficulty: 'easy',
+                    duration: '15 min',
+                    steps: [
+                        {
+                            title: 'The Trunk',
+                            content: 'Draw two lines that are wider at the bottom and narrower at the top. Add a slight curve for natural look.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#8B4513';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.moveTo(130, 150);
+                                ctx.quadraticCurveTo(125, 100, 140, 70);
+                                ctx.moveTo(170, 150);
+                                ctx.quadraticCurveTo(175, 100, 160, 70);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Main Branches',
+                            content: 'Add 3-4 main branches splitting from the trunk. They should get thinner as they extend outward.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#8B4513';
+                                ctx.lineWidth = 3;
+                                // Trunk
+                                ctx.beginPath();
+                                ctx.moveTo(130, 150);
+                                ctx.quadraticCurveTo(125, 100, 140, 70);
+                                ctx.moveTo(170, 150);
+                                ctx.quadraticCurveTo(175, 100, 160, 70);
+                                ctx.stroke();
+                                // Branches
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(145, 80);
+                                ctx.quadraticCurveTo(100, 70, 70, 50);
+                                ctx.moveTo(155, 80);
+                                ctx.quadraticCurveTo(200, 70, 230, 55);
+                                ctx.moveTo(150, 70);
+                                ctx.lineTo(150, 30);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add Foliage',
+                            content: 'Use overlapping cloud-like shapes to create the leafy part. Vary the sizes!',
+                            draw: (ctx) => {
+                                // Trunk and branches
+                                ctx.strokeStyle = '#8B4513';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(140, 150);
+                                ctx.quadraticCurveTo(140, 110, 150, 90);
+                                ctx.moveTo(160, 150);
+                                ctx.quadraticCurveTo(160, 110, 150, 90);
+                                ctx.stroke();
+                                // Foliage
+                                ctx.strokeStyle = '#27ae60';
+                                ctx.lineWidth = 2;
+                                const foliage = [
+                                    {x: 150, y: 50, r: 35},
+                                    {x: 110, y: 65, r: 30},
+                                    {x: 190, y: 65, r: 30},
+                                    {x: 130, y: 85, r: 25},
+                                    {x: 170, y: 85, r: 25},
+                                    {x: 80, y: 80, r: 20},
+                                    {x: 220, y: 80, r: 20}
+                                ];
+                                foliage.forEach(f => {
+                                    ctx.beginPath();
+                                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                                    ctx.stroke();
+                                });
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'robot',
+                    title: 'Draw a Robot',
+                    description: 'Build a fun robot using 3D shapes.',
+                    difficulty: 'medium',
+                    duration: '25 min',
+                    steps: [
+                        {
+                            title: 'Robot Head',
+                            content: 'Start with a cube for the head. Add antenna or other details.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Front face
+                                ctx.strokeRect(100, 30, 60, 50);
+                                // 3D edges
+                                ctx.beginPath();
+                                ctx.moveTo(160, 30);
+                                ctx.lineTo(180, 15);
+                                ctx.lineTo(180, 65);
+                                ctx.lineTo(160, 80);
+                                ctx.moveTo(180, 15);
+                                ctx.lineTo(120, 15);
+                                ctx.lineTo(100, 30);
+                                ctx.stroke();
+                                // Antenna
+                                ctx.beginPath();
+                                ctx.moveTo(140, 15);
+                                ctx.lineTo(140, 0);
+                                ctx.arc(140, 0, 5, 0, Math.PI * 2);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add the Body',
+                            content: 'Draw a larger box below the head for the body. Add a control panel!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Head (simplified)
+                                ctx.strokeRect(110, 15, 50, 40);
+                                // Body
+                                ctx.strokeRect(90, 60, 90, 70);
+                                // 3D body
+                                ctx.beginPath();
+                                ctx.moveTo(180, 60);
+                                ctx.lineTo(200, 45);
+                                ctx.lineTo(200, 115);
+                                ctx.lineTo(180, 130);
+                                ctx.moveTo(200, 45);
+                                ctx.lineTo(110, 45);
+                                ctx.lineTo(90, 60);
+                                ctx.stroke();
+                                // Control panel
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.strokeRect(105, 75, 60, 40);
+                                ctx.beginPath();
+                                ctx.arc(115, 85, 5, 0, Math.PI * 2);
+                                ctx.arc(130, 85, 5, 0, Math.PI * 2);
+                                ctx.arc(145, 85, 5, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.strokeRect(110, 95, 50, 15);
+                            }
+                        },
+                        {
+                            title: 'Arms and Legs',
+                            content: 'Add cylinder arms and rectangular legs. Dont forget the hands and feet!',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Simplified body
+                                ctx.strokeRect(110, 30, 50, 35);
+                                ctx.strokeRect(95, 70, 80, 55);
+                                // Arms
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.ellipse(80, 85, 8, 15, 0, 0, Math.PI * 2);
+                                ctx.ellipse(190, 85, 8, 15, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                // Hands (circles)
+                                ctx.beginPath();
+                                ctx.arc(80, 110, 10, 0, Math.PI * 2);
+                                ctx.arc(190, 110, 10, 0, Math.PI * 2);
+                                ctx.stroke();
+                                // Legs
+                                ctx.strokeRect(105, 130, 25, 35);
+                                ctx.strokeRect(140, 130, 25, 35);
+                                // Feet
+                                ctx.strokeStyle = '#95a5a6';
+                                ctx.fillStyle = '#bdc3c7';
+                                ctx.fillRect(100, 165, 35, 10);
+                                ctx.strokeRect(100, 165, 35, 10);
+                                ctx.fillRect(135, 165, 35, 10);
+                                ctx.strokeRect(135, 165, 35, 10);
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'cityscape',
+                    title: 'One-Point City',
+                    description: 'Draw a city street in one-point perspective.',
+                    difficulty: 'hard',
+                    duration: '35 min',
+                    steps: [
+                        {
+                            title: 'Set Up Perspective',
+                            content: 'Draw horizon line and vanishing point in the center. This will be your street view.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#e74c3c';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 80);
+                                ctx.lineTo(300, 80);
+                                ctx.stroke();
+                                ctx.fillStyle = '#667eea';
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 5, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+                        },
+                        {
+                            title: 'Draw the Road',
+                            content: 'Create a road leading to the vanishing point. Add sidewalks on both sides.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(0, 80);
+                                ctx.lineTo(300, 80);
+                                ctx.stroke();
+                                ctx.fillStyle = '#667eea';
+                                ctx.beginPath();
+                                ctx.arc(150, 80, 3, 0, Math.PI * 2);
+                                ctx.fill();
+                                // Road
+                                ctx.strokeStyle = '#333';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.moveTo(60, 160);
+                                ctx.lineTo(150, 80);
+                                ctx.moveTo(240, 160);
+                                ctx.lineTo(150, 80);
+                                ctx.stroke();
+                                // Sidewalks
+                                ctx.strokeStyle = '#999';
+                                ctx.beginPath();
+                                ctx.moveTo(30, 160);
+                                ctx.lineTo(150, 80);
+                                ctx.moveTo(270, 160);
+                                ctx.lineTo(150, 80);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add Buildings',
+                            content: 'Draw rectangular buildings on each side. Their tops and bottoms should angle toward the VP.',
+                            draw: (ctx) => {
+                                ctx.fillStyle = '#667eea';
+                                ctx.beginPath();
+                                ctx.arc(150, 60, 3, 0, Math.PI * 2);
+                                ctx.fill();
+                                // Road
+                                ctx.strokeStyle = '#666';
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.moveTo(80, 160);
+                                ctx.lineTo(150, 60);
+                                ctx.moveTo(220, 160);
+                                ctx.lineTo(150, 60);
+                                ctx.stroke();
+                                // Left buildings
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Building 1
+                                ctx.beginPath();
+                                ctx.moveTo(0, 40);
+                                ctx.lineTo(0, 160);
+                                ctx.lineTo(50, 160);
+                                ctx.lineTo(50, 70);
+                                ctx.lineTo(0, 40);
+                                ctx.moveTo(50, 70);
+                                ctx.lineTo(150, 60);
+                                ctx.moveTo(50, 160);
+                                ctx.lineTo(150, 60);
+                                ctx.stroke();
+                                // Building 2
+                                ctx.beginPath();
+                                ctx.moveTo(50, 50);
+                                ctx.lineTo(50, 160);
+                                ctx.lineTo(70, 160);
+                                ctx.lineTo(70, 65);
+                                ctx.lineTo(50, 50);
+                                ctx.stroke();
+                                // Right buildings
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.beginPath();
+                                ctx.moveTo(300, 30);
+                                ctx.lineTo(300, 160);
+                                ctx.lineTo(250, 160);
+                                ctx.lineTo(250, 65);
+                                ctx.lineTo(300, 30);
+                                ctx.moveTo(250, 65);
+                                ctx.lineTo(150, 60);
+                                ctx.moveTo(250, 160);
+                                ctx.lineTo(150, 60);
+                                ctx.stroke();
+                            }
+                        }
+                    ]
+                },
+                {
+                    id: 'still-life',
+                    title: 'Simple Still Life',
+                    description: 'Arrange and draw basic 3D objects.',
+                    difficulty: 'medium',
+                    duration: '30 min',
+                    steps: [
+                        {
+                            title: 'Arrange Your Objects',
+                            content: 'Start with simple 3D shapes: a sphere (ball), cylinder (cup), and cube (box). Overlap them slightly.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Cube (back)
+                                ctx.strokeRect(170, 70, 60, 60);
+                                ctx.beginPath();
+                                ctx.moveTo(230, 70);
+                                ctx.lineTo(250, 55);
+                                ctx.lineTo(250, 115);
+                                ctx.lineTo(230, 130);
+                                ctx.moveTo(250, 55);
+                                ctx.lineTo(190, 55);
+                                ctx.lineTo(170, 70);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add Middle Object',
+                            content: 'Draw a cylinder (like a cup or can) partially overlapping the cube.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 2;
+                                // Cube (simplified, behind)
+                                ctx.strokeStyle = '#ccc';
+                                ctx.strokeRect(170, 70, 60, 60);
+                                // Cylinder (middle)
+                                ctx.strokeStyle = '#764ba2';
+                                ctx.lineWidth = 2;
+                                ctx.beginPath();
+                                ctx.ellipse(130, 60, 30, 10, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.moveTo(100, 60);
+                                ctx.lineTo(100, 130);
+                                ctx.moveTo(160, 60);
+                                ctx.lineTo(160, 130);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(130, 130, 30, 10, 0, 0, Math.PI);
+                                ctx.stroke();
+                            }
+                        },
+                        {
+                            title: 'Add Front Object',
+                            content: 'Place a sphere in front, overlapping both objects. This creates depth in your composition.',
+                            draw: (ctx) => {
+                                ctx.strokeStyle = '#ccc';
+                                ctx.lineWidth = 1;
+                                // Cube (back, faded)
+                                ctx.strokeRect(180, 50, 50, 50);
+                                // Cylinder (middle, faded)
+                                ctx.beginPath();
+                                ctx.ellipse(140, 45, 25, 8, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.moveTo(115, 45);
+                                ctx.lineTo(115, 100);
+                                ctx.moveTo(165, 45);
+                                ctx.lineTo(165, 100);
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.ellipse(140, 100, 25, 8, 0, 0, Math.PI);
+                                ctx.stroke();
+                                // Sphere (front, prominent)
+                                ctx.strokeStyle = '#667eea';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.arc(100, 110, 40, 0, Math.PI * 2);
+                                ctx.stroke();
+                                // Contour on sphere
+                                ctx.lineWidth = 1;
+                                ctx.beginPath();
+                                ctx.ellipse(100, 110, 40, 15, 0, 0, Math.PI * 2);
+                                ctx.stroke();
+                            },
+                            tip: 'In a still life, overlap objects to show depth. The front object covers parts of objects behind it.'
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // State
+        let currentCategory = 'strokes';
+        let currentLesson = null;
+        let completedLessons = JSON.parse(localStorage.getItem('artLessonsCompleted') || '[]');
+        let practiceCtx = null;
+        let isDrawing = false;
+        let strokeSize = 5;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAllLessons();
+            setupNavigation();
+            setupPracticeCanvas();
+            updateProgress();
+        });
+
+        function renderAllLessons() {
+            Object.keys(lessons).forEach(category => {
+                const grid = document.getElementById(`${category}-grid`);
+                if (grid) {
+                    grid.innerHTML = lessons[category].map(lesson => createLessonCard(lesson)).join('');
+                }
+            });
+            updateTotalCount();
+        }
+
+        function createLessonCard(lesson) {
+            const isComplete = completedLessons.includes(lesson.id);
+            return `
+                <div class="lesson-card" onclick="openLesson('${lesson.id}')">
+                    <div class="lesson-preview">
+                        <canvas id="preview-${lesson.id}" width="300" height="160"></canvas>
+                        <span class="difficulty-badge difficulty-${lesson.difficulty}">${lesson.difficulty}</span>
+                    </div>
+                    <div class="lesson-info">
+                        <h3>${isComplete ? '&#10003; ' : ''}${lesson.title}</h3>
+                        <p>${lesson.description}</p>
+                        <div class="lesson-meta">
+                            <span>${lesson.duration}</span>
+                            <button class="start-btn">${isComplete ? 'Review' : 'Start'}</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setupNavigation() {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    document.querySelectorAll('.category-section').forEach(s => s.classList.remove('active'));
+                    document.getElementById(tab.dataset.category).classList.add('active');
+
+                    currentCategory = tab.dataset.category;
+                    renderPreviews();
+                });
+            });
+
+            // Initial preview render
+            setTimeout(renderPreviews, 100);
+        }
+
+        function renderPreviews() {
+            lessons[currentCategory].forEach(lesson => {
+                const canvas = document.getElementById(`preview-${lesson.id}`);
+                if (canvas && lesson.steps[0] && lesson.steps[0].draw) {
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    lesson.steps[0].draw(ctx);
+                }
+            });
+        }
+
+        function openLesson(lessonId) {
+            const allLessons = Object.values(lessons).flat();
+            currentLesson = allLessons.find(l => l.id === lessonId);
+
+            if (!currentLesson) return;
+
+            document.getElementById('modalTitle').textContent = currentLesson.title;
+
+            const body = document.getElementById('tutorialBody');
+            body.innerHTML = currentLesson.steps.map((step, index) => `
+                <div class="step">
+                    <div class="step-number">${index + 1}</div>
+                    <div class="step-content">
+                        <h4>${step.title}</h4>
+                        <p>${step.content}</p>
+                        <div class="step-canvas">
+                            <canvas id="step-canvas-${index}" width="300" height="160"></canvas>
+                        </div>
+                        ${step.tip ? `<div class="tip-box"><strong>Tip:</strong> ${step.tip}</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('tutorialModal').classList.add('active');
+
+            // Draw step illustrations
+            setTimeout(() => {
+                currentLesson.steps.forEach((step, index) => {
+                    const canvas = document.getElementById(`step-canvas-${index}`);
+                    if (canvas && step.draw) {
+                        const ctx = canvas.getContext('2d');
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        step.draw(ctx);
+                    }
+                });
+            }, 100);
+
+            clearPracticeCanvas();
+        }
+
+        function closeModal() {
+            document.getElementById('tutorialModal').classList.remove('active');
+            currentLesson = null;
+        }
+
+        function setupPracticeCanvas() {
+            const canvas = document.getElementById('practiceCanvas');
+            practiceCtx = canvas.getContext('2d');
+
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            // Touch support
+            canvas.addEventListener('touchstart', handleTouch);
+            canvas.addEventListener('touchmove', handleTouch);
+            canvas.addEventListener('touchend', stopDrawing);
+
+            // Stroke size buttons
+            document.querySelectorAll('.stroke-size').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.stroke-size').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    strokeSize = parseInt(btn.dataset.size);
+                });
+            });
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            draw(e);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+
+            const canvas = document.getElementById('practiceCanvas');
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            practiceCtx.lineWidth = strokeSize;
+            practiceCtx.lineCap = 'round';
+            practiceCtx.strokeStyle = '#333';
+
+            practiceCtx.lineTo(x, y);
+            practiceCtx.stroke();
+            practiceCtx.beginPath();
+            practiceCtx.moveTo(x, y);
+        }
+
+        function handleTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 'mousemove', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+
+            if (e.type === 'touchstart') startDrawing(mouseEvent);
+            else draw(mouseEvent);
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            practiceCtx.beginPath();
+        }
+
+        function clearPracticeCanvas() {
+            const canvas = document.getElementById('practiceCanvas');
+            practiceCtx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function markComplete() {
+            if (!currentLesson) return;
+
+            if (!completedLessons.includes(currentLesson.id)) {
+                completedLessons.push(currentLesson.id);
+                localStorage.setItem('artLessonsCompleted', JSON.stringify(completedLessons));
+                updateProgress();
+                renderAllLessons();
+                renderPreviews();
+            }
+
+            closeModal();
+        }
+
+        function updateProgress() {
+            const totalLessons = Object.values(lessons).flat().length;
+            const completed = completedLessons.length;
+            const percent = totalLessons > 0 ? (completed / totalLessons) * 100 : 0;
+
+            document.getElementById('progressFill').style.width = `${percent}%`;
+            document.getElementById('completedCount').textContent = completed;
+        }
+
+        function updateTotalCount() {
+            const totalLessons = Object.values(lessons).flat().length;
+            document.getElementById('totalCount').textContent = totalLessons;
+        }
+
+        // Close modal on outside click
+        document.getElementById('tutorialModal').addEventListener('click', (e) => {
+            if (e.target.id === 'tutorialModal') {
+                closeModal();
+            }
+        });
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
